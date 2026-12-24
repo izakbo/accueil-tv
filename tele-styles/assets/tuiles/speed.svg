@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="b" cx=".5" cy=".75" r=".9"><stop offset="0" stop-color="#16285a"/><stop offset=".6" stop-color="#0a1230"/><stop offset="1" stop-color="#04060f"/></radialGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2ee6ff"/><stop offset=".55" stop-color="#3d7bff"/><stop offset="1" stop-color="#b44dff"/></linearGradient>
+<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="320" height="180" fill="url(#b)"/>
+<path d="M82 128a78 78 0 0 1 156 0" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="14" stroke-linecap="round"/>
+<path d="M82 128a78 78 0 0 1 128-60" fill="none" stroke="url(#a)" stroke-width="14" stroke-linecap="round" filter="url(#g)" opacity=".8"/>
+<path d="M82 128a78 78 0 0 1 128-60" fill="none" stroke="url(#a)" stroke-width="14" stroke-linecap="round"/>
+<g stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M100 128h-6M108 92l-5-3M131 66l-3-5M160 56v-6M189 66l3-5M212 92l5-3M220 128h6"/></g>
+<path d="M160 128L203 82" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="128" r="9" fill="#fff"/><circle cx="160" cy="128" r="4" fill="#3d7bff"/>
+</svg>
