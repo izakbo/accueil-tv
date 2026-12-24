@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ma télé"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="/manifest.json?k=__K__"><link rel="apple-touch-icon" href="/icon.png?k=__K__"><link rel="icon" href="/icon.png?k=__K__">
+<title>Ma télé</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#000;overscroll-behavior:none}
+body{margin:0 auto;background:#000;color:#fff;font:17px -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:calc(env(safe-area-inset-top) + 22px) calc(env(safe-area-inset-right) + 18px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 18px);max-width:520px;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+textarea{-webkit-user-select:text;user-select:text}
+button:active,.tile:active{transform:scale(.97);transition:transform .1s}
+#hint{display:none;background:#1c1c1e;border-radius:18px;padding:14px 16px;margin-top:6px;color:#aeaeb2;font-size:15px;line-height:1.35}#hint b{color:#fff}#hint u{display:block;margin-top:8px;color:#0a84ff;text-decoration:none;font-size:16px}
+h1{font-size:32px;margin:6px 0 4px}p.s{margin:0 0 22px;color:#8e8e93}
+.v{display:none}.v.on{display:block;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tile{display:flex;align-items:center;gap:16px;width:100%;border:0;border-radius:22px;background:#1c1c1e;color:#fff;font:inherit;font-size:20px;font-weight:600;padding:20px;margin-bottom:12px;text-align:left}
+.tile i{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.tile small{display:block;font-size:14px;font-weight:400;color:#8e8e93;margin-top:2px}
+.tile svg,.bk svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bk{border:0;background:none;color:#0a84ff;font:inherit;font-size:18px;padding:6px 0 14px;display:flex;align-items:center;gap:4px}.bk svg{width:22px;height:22px;stroke:#0a84ff}
+h2{font-size:26px;margin:0 0 16px}
+textarea{width:100%;background:#1c1c1e;border:0;border-radius:16px;color:#fff;font:inherit;padding:14px;height:120px;resize:none}
+button.a,label.a{display:block;width:100%;border:0;border-radius:16px;background:#0a84ff;color:#fff;font-weight:600;font-size:18px;font-family:inherit;padding:16px;margin-top:12px;text-align:center}
+button.g{background:#2c2c2e}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r button{border:0;border-radius:18px;background:#1c1c1e;color:#fff;font:inherit;font-size:30px;font-weight:600;padding:22px 0}.r button small{display:block;font-size:14px;font-weight:400;color:#8e8e93}.r button:active{background:#ff9f0a}
+#st{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#30d158;color:#000;padding:10px 20px;border-radius:30px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
+#st.on{opacity:1}#st.e{background:#ff453a;color:#fff}
+input[type=file]{display:none}
+.sec{font-size:13px;font-weight:600;letter-spacing:.12em;color:#8e8e93;margin:22px 0 10px}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ctl button,.chip{border:0;border-radius:20px;background:#1c1c1e;color:#fff;font:inherit;font-weight:600;padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}
+.ctl button svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctl button.big{grid-column:span 3;background:#fff;color:#000;font-size:16px;padding:20px 0}.ctl button.big svg{stroke:#000;fill:#000}
+.ctl button:active,.chip:active{background:#0a84ff}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips.c4{grid-template-columns:repeat(4,1fr)}
+.chip{flex-direction:row;justify-content:center;font-size:16px;padding:16px 0}.chip i{width:12px;height:12px;border-radius:50%}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app{border:0;border-radius:16px;background:#1c1c1e center/cover no-repeat;aspect-ratio:16/9;color:#fff;font:inherit;font-size:13px;font-weight:600;position:relative;overflow:hidden;padding:0}
+.app.ic{background-size:44%;background-position:center 38%}.app.ic span{position:absolute;left:0;right:0;bottom:8px;text-align:center}
+.app:active{transform:scale(.95)}
+.pad{display:grid;grid-template-columns:1fr 92px;gap:12px;margin:12px 0}
+.dp{position:relative;aspect-ratio:1;border-radius:50%;background:#1c1c1e;max-width:270px;width:100%;justify-self:center}
+.dp button{position:absolute;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;width:33%;height:33%;border-radius:50%;font:inherit;font-weight:700;font-size:20px}
+.dp button svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dp .u{left:33.5%;top:0}.dp .d{left:33.5%;bottom:0}.dp .l{left:0;top:33.5%}.dp .r{right:0;top:33.5%}
+.dp .o{left:30%;top:30%;width:40%;height:40%;background:#2c2c2e}
+.dp button:active{background:#0a84ff}
+.vo{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#1c1c1e;border-radius:46px;padding:8px 0}
+.vo button{border:0;background:none;width:76px;height:96px;border-radius:38px;display:flex;align-items:center;justify-content:center}
+.vo button svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.vo button:active{background:#0a84ff}.vo span{font-size:13px;font-weight:700;color:#8e8e93;letter-spacing:.08em}
+.ctl+.ctl{margin-top:0}
+</style></head><body>
+<div class="v on" id="v0">
+<h1>Ma télé</h1><p class="s">Que veux-tu faire ?</p>
+<button class="tile" onclick="go('v4');apps()"><i style="background:#5e5ce6"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="5"/><circle cx="12" cy="8" r="2"/><path d="M10 14h4M10 17h4"/></svg></i><span>Télécommande<small>Applis, lecture, lumières, sommeil</small></span></button>
+<button class="tile" onclick="go('v1')"><i style="background:#0a84ff"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span>Message<small>S'affiche en haut de la télé</small></span></button>
+<button class="tile" onclick="go('v2')"><i style="background:#ff9f0a"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 3h5"/></svg></i><span>Minuteur<small>Compte à rebours sur la télé</small></span></button>
+<button class="tile" onclick="go('v3')"><i style="background:#30d158"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></i><span>Photos<small>Pour l'écran de veille</small></span></button>
+<div id="hint"><b>Comme une vraie appli</b><br>Appuie sur <b>Partager</b> (carré avec flèche) puis <b>Sur l'écran d'accueil</b>. Sur Android : menu ⋮ puis <b>Ajouter à l'écran d'accueil</b>.<u onclick="hide()">Plus tard</u></div>
+</div>
+<div class="v" id="v1"><button class="bk" onclick="go('v0')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button><h2>Message</h2>
+<textarea id="m" maxlength="140" placeholder="Le dîner est prêt !"></textarea><button class="a" onclick="msg()">Afficher sur la télé</button></div>
+<div class="v" id="v2"><button class="bk" onclick="go('v0')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button><h2>Minuteur</h2>
+<div class="r"><button onclick="tm(1)">1<small>minute</small></button><button onclick="tm(5)">5<small>minutes</small></button><button onclick="tm(10)">10<small>minutes</small></button><button onclick="tm(15)">15<small>minutes</small></button><button onclick="tm(30)">30<small>minutes</small></button><button onclick="tm(60)">60<small>minutes</small></button></div></div>
+<div class="v" id="v3"><button class="bk" onclick="go('v0')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button><h2>Photos</h2>
+<label class="a">Choisir des photos<input id="f" type="file" accept="image/*" multiple onchange="ph(this.files)"></label><button class="a g" onclick="clr()">Effacer mes photos</button></div>
+<div class="v" id="v4"><button class="bk" onclick="go('v0')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button><h2>Télécommande</h2>
+<div class="ctl"><button class="big" onclick="cmd('/media','pp','Lecture / pause')"><svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7z"/><path d="M16 5v14M20 5v14" fill="none"/></svg>Lecture / Pause</button></div>
+<div class="pad">
+<div class="dp"><button class="u" onpointerdown="nv('up')"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="l" onpointerdown="nv('left')"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="o" onpointerdown="nv('ok')">OK</button><button class="r" onpointerdown="nv('right')"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="d" onpointerdown="nv('down')"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<div class="vo"><button onpointerdown="vl('up')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span id="vv">VOL</span><button onpointerdown="vl('down')"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div class="ctl">
+<button onclick="nv('back')"><svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Retour</button>
+<button onclick="cmd('/home','x','Accueil')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</button>
+<button onclick="vl('mute')"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>Muet</button>
+</div>
+<div class="sec">TÉLÉ ET LAMPES</div><div style="display:flex;gap:12px;margin-top:10px"><button id="ton" onclick="gr('on')" style="flex:1;padding:18px 8px;border:0;border-radius:18px;background:#30d158;color:#fff;font:700 17px/1 inherit;display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span>Tout allumer</span></button><button id="toff" onclick="gr('off')" style="flex:1;padding:18px 8px;border:0;border-radius:18px;background:#ff3b30;color:#fff;font:700 17px/1 inherit;display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span>Tout éteindre</span></button></div>
+<div class="sec">SCÈNES</div>
+<div class="chips"><button class="chip" onclick="cmd('/scene','gaming','Scène Jeu')"><i style="background:#bf5af2"></i>Jeu</button><button class="chip" onclick="cmd('/scene','cinema','Scène Cinéma')"><i style="background:#ff375f"></i>Cinéma</button></div>
+<div class="sec">WI-FI INVITÉS</div>
+<div class="chips"><button class="chip" style="grid-column:1/-1" onclick="wq()"><i style="background:#0a84ff"></i>Afficher le QR Wi-Fi sur la télé</button><button class="chip" style="grid-column:1/-1" onclick="wm()"><i style="background:#8e8e93"></i>Changer le Wi-Fi invités</button></div>
+<div id="wqf" style="display:none;margin:8px 0 4px"><input id="wqs" type="text" autocomplete="off" autocapitalize="off" placeholder="Nom du Wi-Fi (ex. MonWiFi_5G)" style="display:none;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:17px;margin-bottom:8px"><input id="wqp" type="text" autocomplete="off" placeholder="Mot de passe du Wi-Fi invités" style="width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:17px"><button class="chip" style="width:100%;margin-top:8px" onclick="wq(1)">Enregistrer et afficher</button></div>
+<script>function wm(){var f=document.getElementById("wqf"),n=document.getElementById("wqs");f.style.display=f.style.display==="none"?"block":"none";n.style.display="block"}
+function wq(s){var n=document.getElementById("wqs"),v="";if(s){var a=n.value.trim(),b=document.getElementById("wqp").value.trim();if(!a&&!b)return;if(a&&!b)return ok("Entre aussi le mot de passe",1);v=a?a+"\n"+b:b}post("/wifiqr",v).then(function(r){return r.text()}).then(function(x){if(x==="pass"||x==="ssid"){document.getElementById("wqf").style.display="block";if(x==="ssid")n.style.display="block";ok(x==="ssid"?"Entre le nom et le mot de passe une fois":"Entre le mot de passe une fois",1)}else if(x!=="ok"){ok("La télé n'a pas pu afficher le QR",1)}else{document.getElementById("wqf").style.display="none";ok("QR affiché sur la télé")}}).catch(function(){ok("Télé injoignable",1)})}</script>
+<div class="sec">MINUTEUR DE SOMMEIL</div>
+<div class="chips c4"><button class="chip" onclick="cmd('/dodo','30','Arrêt dans 30 min')">30 min</button><button class="chip" onclick="cmd('/dodo','60','Arrêt dans 1 h')">1 h</button><button class="chip" onclick="cmd('/dodo','90','Arrêt dans 1 h 30')">1 h 30</button><button class="chip" onclick="cmd('/dodo','0','Minuteur annulé')">Annuler</button></div>
+<div class="sec">APPLICATIONS</div>
+<div class="apps" id="apl"><p class="s">Chargement…</p></div>
+</div>
+<div id="st"></div>
+<script>
+const K=new URLSearchParams(location.search).get('k')||'';
+function go(i){document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id===i));if(navigator.vibrate)navigator.vibrate(8)}
+function hide(){try{localStorage.h=1}catch(e){}document.getElementById('hint').style.display='none'}
+(function(){var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,h=0;try{h=localStorage.h}catch(e){}if(!sa&&!h)document.getElementById('hint').style.display='block'})();
+function ok(t,e){const s=document.getElementById('st');s.textContent=t;s.className='on'+(e?' e':'');clearTimeout(s.t);s.t=setTimeout(()=>s.className='',2200)}
+function post(p,b,t){return fetch(p+'?k='+encodeURIComponent(K),{method:'POST',body:b,headers:{'Content-Type':t||'text/plain;charset=utf-8'}}).then(r=>{if(!r.ok)throw 0;return r})}
+function msg(){const v=document.getElementById('m').value.trim();if(!v)return;post('/msg',v).then(()=>{ok('Envoyé');document.getElementById('m').value=''}).catch(()=>ok('Échec',1))}
+function tm(n){post('/timer',String(n)).then(()=>ok('Minuteur '+n+' min')).catch(()=>ok('Échec',1))}
+function cmd(p,b,t){if(navigator.vibrate)navigator.vibrate(10);post(p,b).then(()=>ok(t)).catch(()=>ok('Échec',1))}
+function nv(k){if(navigator.vibrate)navigator.vibrate(8);fetch('/nav?k='+encodeURIComponent(K),{method:'POST',body:k}).then(r=>r.ok?0:r.json().then(j=>ok(j.w==='auth'?'Appuie sur OK sur la télé pour autoriser (une fois)':'Touche refusée par la télé',1),()=>ok('Touche refusée par la télé',1))).catch(()=>ok('Télé injoignable',1))}
+function gr(w){if(navigator.vibrate)navigator.vibrate(20);ok(w==='on'?'Allumage…':'Extinction…');post('/'+w,'x').then(r=>r.json()).then(j=>ok(j.ok?(w==='on'?'Télé et lampes allumées':'Télé et lampes éteintes'):'Erreur',!j.ok)).catch(()=>ok('Indisponible',1))}
+function vl(d){if(navigator.vibrate)navigator.vibrate(8);post('/vol',d).then(r=>r.json()).then(j=>{const has=j.v!==undefined;document.getElementById('vv').textContent=j.m?'MUET':(has?j.v:'VOL');ok(j.m?'Son coupé':has?'Volume '+j.v:(d==='up'?'Volume +':d==='down'?'Volume −':'Muet'))}).catch(()=>ok('Volume indisponible',1))}
+let AP=null;
+function apps(){if(AP)return;fetch('/apps?k='+encodeURIComponent(K)).then(r=>r.json()).then(l=>{AP=l;const d=document.getElementById('apl');d.innerHTML='';l.forEach(a=>{const b=document.createElement('button');b.className='app'+(a.ban?'':' ic');if(a.img)b.style.backgroundImage='url('+a.img+')';if(!a.ban){const s=document.createElement('span');s.textContent=a.n;b.appendChild(s)}b.setAttribute('aria-label',a.n);b.onclick=()=>cmd('/launch',a.p,a.n);d.appendChild(b)})}).catch(()=>{document.getElementById('apl').innerHTML='<p class="s">Télé injoignable</p>'})}
+function clr(){post('/clear','x').then(()=>ok('Photos effacées')).catch(()=>ok('Échec',1))}
+function small(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,1920/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);b?res(b):rej()},'image/jpeg',.85)};im.onerror=rej;im.src=u})}
+async function ph(fs){let n=0;for(const f of fs){try{ok('Envoi '+(n+1)+'/'+fs.length+'…');await post('/photo',await small(f),'image/jpeg');n++}catch(e){ok('Échec',1);return}}ok(n+' photo'+(n>1?'s':'')+' envoyée'+(n>1?'s':''));document.getElementById('f').value=''}
+</script></body></html>

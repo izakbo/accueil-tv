@@ -1,0 +1,56 @@
+<div class="sec">LUMIÈRES DE LA CHAMBRE</div>
+<p class="glh">Appui : allumer / éteindre · Appui long : couleur et intensité</p>
+<div class="glg" id="glg"></div>
+<div id="gls" class="gls"><div class="glsb">
+ <div class="glst"><b id="glsn">Lampe</b><button class="glx" onclick="glClose()">Fermer</button></div>
+ <div class="glsl"><span>Intensité</span><b id="glsv">60 %</b></div>
+ <input type="range" id="glr" min="1" max="100" value="60">
+ <div class="glsl"><span>Blancs</span></div>
+ <div class="gld" id="glw"></div>
+ <div class="glsl"><span>Couleurs</span></div>
+ <div class="gld" id="glc"></div>
+</div></div>
+<style>
+.glh{color:rgba(255,255,255,.45);font-size:14px;margin:-4px 2px 12px}
+.glg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.glt{position:relative;height:96px;border-radius:24px;background:#1c1c1e;border:0;color:#fff;text-align:left;padding:16px 50px 16px 18px;font:600 17px/1.2 inherit;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s,background .2s}
+.glt small{display:block;margin-top:6px;font-size:13px;font-weight:500;color:rgba(255,255,255,.5)}
+.glt i{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,#2c2c2e);display:flex;align-items:center;justify-content:center}.glt i svg{width:24px;height:24px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glt.big{grid-column:1/-1}
+.glt:active,.glt.pr{transform:scale(.96);background:#2c2c2e}
+.gls{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:50}
+.gls.on{display:flex}
+.glsb{width:100%;background:#1c1c1e;border-radius:28px 28px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.glst{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.glst b{font-size:21px}
+.glx{border:0;border-radius:14px;background:#2c2c2e;color:#fff;font:600 15px inherit;padding:10px 16px}
+.glsl{display:flex;justify-content:space-between;color:rgba(255,255,255,.55);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:16px 2px 10px}.glsl b{color:#fff;letter-spacing:0}
+#glr{width:100%;height:44px;accent-color:#ffd60a}
+.gld{display:flex;flex-wrap:wrap;gap:14px}
+.gld button{width:52px;height:52px;border-radius:50%;border:0;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.gld button:active{transform:scale(.9);box-shadow:0 0 0 3px #fff}
+</style>
+<script>
+(function(){
+ const LAMPS=[{n:'Plafonnier',s:'Allumer / éteindre',c:'#ffd60a',big:0,col:0},{n:'Les 3 lampes',s:'Ensemble',c:'#30d158',big:0,col:1,hide:1},
+  {n:'Ampoule 1',s:'Ampoule couleur',c:'#ff9f0a',col:1},{n:'Ampoule 2',s:'Ampoule couleur',c:'#ff9f0a',col:1},{n:'Ampoule 3',s:'Ampoule couleur',c:'#ff9f0a',col:1},{n:'Abat-jour',s:'Lampe sur pied',c:'#ffd60a',col:1,big:1}];
+ const ICO={plaf:'<svg viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M5 14a7 7 0 0 1 14 0z"/><path d="M10 17.5a2 2 0 0 0 4 0"/><path d="M4 20l1.5-1.5M20 20l-1.5-1.5M12 21v1"/></svg>',bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>'};
+ const W=[['chaud','#ffb45a'],['neutre','#fff1d6'],['froid','#cfe4ff']];
+ const C=[['rouge','#ff3b30'],['orange','#ff9500'],['jaune','#ffd60a'],['vert','#30d158'],['cyan','#32d2ff'],['bleu','#0a84ff'],['violet','#8e5cff'],['rose','#ff2d92']];
+ const g=document.getElementById('glg'); let cur=-1;
+ const send=(b,msg)=>{ if(navigator.vibrate)navigator.vibrate(10); post('/scene',b).then(()=>ok(msg)).catch(()=>ok('Indisponible',1)); };
+ LAMPS.forEach((l,i)=>{ if(l.hide) return; const t=document.createElement('button'); t.className='glt'; t.style.setProperty('--c',l.c);
+  if(l.big) t.classList.add('big'); t.innerHTML='<i>'+(i===0?ICO.plaf:ICO.bulb)+'</i>'+l.n+'<small>'+l.s+'</small>'; let tm=null, longp=false;
+  const start=e=>{ longp=false; t.classList.add('pr'); tm=setTimeout(()=>{ longp=true; t.classList.remove('pr'); if(navigator.vibrate)navigator.vibrate(25); if(l.col) glOpen(i); else ok('Le plafonnier s’allume ou s’éteint seulement'); },480); };
+  const end=e=>{ t.classList.remove('pr'); clearTimeout(tm); if(e&&e.cancelable) e.preventDefault(); if(!longp) send('gt:'+i, l.n+' : allumer / éteindre'); };
+  t.addEventListener('touchstart',start,{passive:true}); t.addEventListener('touchend',end); t.addEventListener('touchmove',()=>{ clearTimeout(tm); t.classList.remove('pr'); longp=true; },{passive:true});
+  t.addEventListener('mousedown',start); t.addEventListener('mouseup',end); t.addEventListener('contextmenu',e=>e.preventDefault());
+  g.appendChild(t); });
+ const dots=(el,list)=>list.forEach(([k,c])=>{ const b=document.createElement('button'); b.style.setProperty('--c',c); b.setAttribute('aria-label',k); b.onclick=()=>send('gc:'+cur+':'+k, LAMPS[cur].n+' : '+k); el.appendChild(b); });
+ dots(document.getElementById('glw'),W); dots(document.getElementById('glc'),C);
+ const r=document.getElementById('glr'), v=document.getElementById('glsv'); let rt=null;
+ r.oninput=()=>{ v.textContent=r.value+' %'; clearTimeout(rt); rt=setTimeout(()=>send('gb:'+cur+':'+r.value, LAMPS[cur].n+' : '+r.value+' %'),250); };
+ window.glOpen=i=>{ cur=i; document.getElementById('glsn').textContent=LAMPS[i].n; document.getElementById('gls').classList.add('on'); };
+ window.glClose=()=>document.getElementById('gls').classList.remove('on');
+ document.getElementById('gls').addEventListener('click',e=>{ if(e.target.id==='gls') glClose(); });
+})();
+</script>
