@@ -1,0 +1,20 @@
+# secrets et fichiers de la maison : jamais sur GitHub
+*.keystore
+*.jks
+*.apk
+*.idsig
+jeton.txt
+webhook.txt
+.ha/
+firetv-accueil/relais/cles.txt
+firetv-accueil/build/
+*.png
+!tele-styles/assets/icone.png
+!firetv-accueil/res/**
+*.jpg
+*.mp3
+*.mp4
+!tele-styles/assets/fond4k/**
+!tele-styles/assets/fond1080/**
+!tele-styles/assets/fondsombre/**
+!docs/**
