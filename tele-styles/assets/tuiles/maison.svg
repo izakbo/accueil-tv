@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb23e"/><stop offset="1" stop-color="#e8650a"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe6c7"/></linearGradient>
+<radialGradient id="w" r=".7"><stop offset="0" stop-color="#fff6c2"/><stop offset="1" stop-color="#ffb100"/></radialGradient>
+<filter id="d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#6b2a00" flood-opacity=".5"/></filter></defs>
+<rect width="320" height="180" fill="url(#b)"/>
+<g filter="url(#d)"><path d="M160 30l56 46h-14v48h-84V76h-14z" fill="url(#m)" stroke="url(#m)" stroke-width="8" stroke-linejoin="round"/></g>
+<rect x="148" y="92" width="24" height="32" rx="5" fill="#e8650a" fill-opacity=".85"/>
+<rect x="130" y="80" width="16" height="16" rx="3" fill="url(#w)"/><rect x="174" y="80" width="16" height="16" rx="3" fill="url(#w)"/>
+</svg>
